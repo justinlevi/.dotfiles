@@ -14,8 +14,6 @@ brew install git
 brew install bash-completion
 brew install zsh
 brew install balenaetcher
-brew install sequel-pro
-brew install adobe-creative-cloud
 brew install grep
 brew install hub
 
@@ -25,12 +23,8 @@ brew install yarn
 brew tap homebrew/cask-fonts && brew cask install font-source-code-pro
 
 brew install --cask visual-studio-code
-brew install --cask 1password
 brew install --cask dropbox
 brew install --cask evernote
-brew install --cask thinkorswim
-brew install --cask appzapper
-brew install --cask tower
 
 brew install cowsay
 brew install thefuck

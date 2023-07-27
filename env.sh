@@ -42,7 +42,7 @@ export PIP_REQUIRE_VIRTUALENV=false
 export PIP_DOWNLOAD_CACHE=$HOME/.pip/cache
 
 # Set architecture flags
-export ARCHFLAGS="-arch x86_64"
+export ARCHFLAGS="-arch arm64"
 
 # Drush Launcher fallback path
 export DRUSH_LAUNCHER_FALLBACK=$HOME/.composer/vendor/bin/drush
@@ -56,6 +56,15 @@ export PATH="$PATH:./vendor/bin"
 # Homebrew
 export PATH="/opt/homebrew/bin:$PATH"
 
+# Docker
+export PATH="/Users/justinwinter/.docker/bin:$PATH"
+
+# Poetry
+export PATH="/Users/justinwinter/.local/bin:$PATH"
+
 if [ -n "$BASH_VERSION" ]; then
   eval "$(direnv hook bash)"
 fi
+
+# pyenv
+if command -v pyenv 1>/dev/null 2>&1; then eval "$(pyenv init -)"; fi

@@ -81,3 +81,16 @@ man() {
 syspip(){
   PIP_REQUIRE_VIRTUALENV="" pip "$@"
 }
+
+virtualenv_info() {
+    if [[ -n "$VIRTUAL_ENV" ]]; then
+        # Strip the path and just leave the environment name
+        venv_name=$(basename "$VIRTUAL_ENV")
+        echo " ($venv_name)"
+    fi
+}
+
+create_ARM_conda_environment () {
+  CONDA_SUBDIR=osx-arm64 conda create -n $@
+  conda activate $1
+}
