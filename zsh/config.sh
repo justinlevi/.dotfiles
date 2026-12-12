@@ -3,7 +3,7 @@
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-export ZSH="/Users/justinwinter/.oh-my-zsh"
+export ZSH="/Users/jwinter/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -69,7 +69,7 @@ ZSH_THEME="custom-robbyrussell"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git python brew macos colored-man-pages virtualenv vscode zsh-autosuggestions docker docker-compose aws)
+plugins=(git macos colored-man-pages vscode zsh-autosuggestions docker docker-compose aws)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -98,6 +98,3 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-
-fpath+=~/.zfunc
-autoload -Uz compinit && compinit

@@ -1,39 +1,30 @@
 [user]
-  name = Justin Winter
-  email = justinlevi@gmail.com
-
-[github]
-  user = "justinlevi"
-
+	name = Justin Winter
+	email = 1117989+justinlevi@users.noreply.github.com
+[init]
+	defaultBranch = main
 [core]
-  editor = "vim"
-  excludesfile = ~/.gitignore_global
-
-[color]
-  ui = true
-
-[alias]
-  br = branch
-  brm = branch --merged
-  brrm = branch -r --merged
-  brnm = branch --no-merged
-  brrnm = branch -r --no-merged
-  ci = commit
-  co = checkout
-  copl = "!f() { git checkout $1 && git pull --rebase origin $1; }; f"
-  df = diff
-  lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
-  mg = merge
-  st = status
-  plo = pull --rebase origin
-  pho = push origin
-  plod = pull --rebase origin dev
-  phod = push origin dev
-  plom = pull --rebase origin master
-  phom = push origin master
-  reaper-nokill = remote prune --dry-run origin
-  reaper = remote prune origin
-  upbr = "!f() { git fetch && git rebase origin/master; }; f"
-  
-[hub]
-	protocol = ssh
+	pager = delta
+	excludesfile = ~/.gitignore_global
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	side-by-side = true
+	line-numbers = true
+	true-color = always
+	syntax-theme = Dracula
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+# Machine-specific settings (SSH key selection and similar) live outside this repo.
+[include]
+	path = ~/.gitconfig.local

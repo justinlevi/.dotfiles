@@ -1,12 +1,26 @@
 # Add bin to PATH
 export PATH="/usr/local/bin:$PATH"
 
-# Load NVM
-export NVM_DIR=~/.nvm
-source $(brew --prefix nvm)/nvm.sh
+# Homebrew
+export PATH="/opt/homebrew/bin:$PATH"
 
-# Load Yarn
-export PATH="$HOME/.yarn/bin:$PATH"
+# Load NVM as the canonical Node toolchain.
+# Put the default NVM node on PATH before sourcing nvm.sh so nvm does not
+# resolve Homebrew Node as "system" during shell startup.
+export NVM_DIR="$HOME/.nvm"
+if [ -s "$NVM_DIR/alias/default" ]; then
+  _nvm_default="$(cat "$NVM_DIR/alias/default" 2>/dev/null)"
+  case "$_nvm_default" in
+    v*) _nvm_default_dir="$_nvm_default" ;;
+    *)  _nvm_default_dir="v$_nvm_default" ;;
+  esac
+  if [ -d "$NVM_DIR/versions/node/$_nvm_default_dir/bin" ]; then
+    export NVM_BIN="$NVM_DIR/versions/node/$_nvm_default_dir/bin"
+    export PATH="$NVM_BIN:$PATH"
+  fi
+  unset _nvm_default _nvm_default_dir
+fi
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" --no-use
 
 # Turn command line colors on
 export CLICOLOR=1
@@ -21,50 +35,67 @@ export EDITOR='code -w'
 export GIT_MERGE_AUTOEDIT=no
 
 # Increase history size
-export HISTCONTROL=ignoredups:erasedups  # no duplicate entries
-export HISTSIZE=100000                   # big big history
-export HISTFILESIZE=100000               # big big history
-
-if [ -n "$BASH_VERSION" ]; then
-  shopt -s histappend                   # append to history, don't overwrite it
-fi
-
-# Save and reload the history after each command finishes
-export PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
-
-# Add curl to the front of PATH
-export PATH="/usr/local/opt/curl/bin:$PATH"
+export HISTSIZE=100000
 
 # pip should only run if there is a virtualenv currently activated
 export PIP_REQUIRE_VIRTUALENV=false
 
-# cache pip-installed packages to avoid re-downloading
-export PIP_DOWNLOAD_CACHE=$HOME/.pip/cache
-
 # Set architecture flags
 export ARCHFLAGS="-arch arm64"
 
-# Drush Launcher fallback path
-export DRUSH_LAUNCHER_FALLBACK=$HOME/.composer/vendor/bin/drush
-
-# Add the global composer vendor folder to PATH
-export PATH="$PATH:$HOME/.composer/vendor/bin"
-
-# Add the local composer vendor folder to PATH
-export PATH="$PATH:./vendor/bin"
-
-# Homebrew
-export PATH="/opt/homebrew/bin:$PATH"
+# Rover
+export PATH="/Users/jwinter/.rover/bin:$PATH"
 
 # Docker
-export PATH="/Users/justinwinter/.docker/bin:$PATH"
+export PATH="/Users/jwinter/.docker/bin:$PATH"
 
-# Poetry
-export PATH="/Users/justinwinter/.local/bin:$PATH"
+export DISABLE_TELEMETRY=true
 
-if [ -n "$BASH_VERSION" ]; then
-  eval "$(direnv hook bash)"
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/opt/homebrew/Caskroom/miniconda/base/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/opt/homebrew/Caskroom/miniconda/base/etc/profile.d/conda.sh" ]; then
+        . "/opt/homebrew/Caskroom/miniconda/base/etc/profile.d/conda.sh"
+    else
+        export PATH="/opt/homebrew/Caskroom/miniconda/base/bin:$PATH"
+    fi
 fi
+unset __conda_setup
+# <<< conda initialize <<<
 
-# pyenv
-if command -v pyenv 1>/dev/null 2>&1; then eval "$(pyenv init -)"; fi
+export PATH="/Users/jwinter/.local/bin:$PATH"
+
+export PATH="$HOME/bin:$PATH"
+
+# pnpm
+export PNPM_HOME="/Users/jwinter/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+
+# Go
+export GOPATH="${HOME}/go"
+export PATH="$GOPATH/bin:$PATH"
+
+# Bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
+
+# Vite+ bin (https://viteplus.dev)
+[ -s "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
+
+# Keep NVM first after later PATH edits.
+if [ -n "${NVM_BIN:-}" ]; then
+  PATH="${PATH//$NVM_BIN:/}"
+  PATH="${PATH//:$NVM_BIN/}"
+  export PATH="$NVM_BIN:$PATH"
+fi
